@@ -8,7 +8,7 @@ Free profanity lists for apps that need to filter or block words users type.
 We use these lists in our own apps to stop unwanted words being used or seen: in usernames, chat, comments and anything else people can type. We're sharing them so other developers can do the same.
 
 ## Files
-- `words.json` — single-word terms (4,039).
+- `words.json` — single-word terms (4,032).
 - `phrases.json` — multi-word terms (668).
 
 Each file is a sorted JSON array of lowercase strings, with no duplicates. A term is in only one file.
@@ -55,8 +55,7 @@ Some entries are usually neutral words for who someone is. Blocking them can sto
 ```js
 const IDENTITY = [
   'gays', 'gayz', 'lesbian', 'bisexual', 'homosexual', 'queer', 'enby',
-  'muslim', 'arabs', 'african', 'asian', 'black', 'blacks', 'whites',
-  'mexican', 'japanese', 'slav', 'blind',
+  'blacks', 'whites', 'slav', 'blind',
 ];
 
 // Let them through (recommended for chat and comments)
