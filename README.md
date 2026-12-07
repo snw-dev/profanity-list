@@ -14,20 +14,62 @@ We use these lists in our own apps to stop unwanted words being used or seen: in
 Each file is a sorted JSON array of lowercase strings, with no duplicates. A term is in only one file.
 
 ## Usage
+
+### Basic check (whole words)
 ```js
-import words from './words.json' assert { type: 'json' };
-import phrases from './phrases.json' assert { type: 'json' };
+import words from './words.json' with { type: 'json' };
+import phrases from './phrases.json' with { type: 'json' };
 
 const wordSet = new Set(words);
-const text = input.toLowerCase();
-const hit =
-  text.split(/[^\p{L}\p{N}@$!]+/u).some(w => wordSet.has(w)) ||
-  phrases.some(p => text.includes(p));
+
+function hasProfanity(input) {
+  const text = input.toLowerCase();
+  const tokens = text.split(/[^\p{L}\p{N}@$!+]+/u).filter(Boolean);
+  const padded = ` ${tokens.join(' ')} `;
+  return tokens.some(t => wordSet.has(t)) ||
+         phrases.some(p => padded.includes(` ${p} `));
+}
+
+hasProfanity('what an ass');   // true
+hasProfanity('maths class');   // false, "class" is a different word
 ```
 
-Match whole words, not substrings. Short entries like `ass` or `cum` will cause false positives if you match them inside other words ("class", "document"). Remove any terms that don't suit your app.
+Always match whole words. If you match parts of words, `ass` blocks "class" and "passage", and `cum` blocks "document". This is known as the Scunthorpe problem.
 
-Includes leetspeak variants (`5h1t`, `@ss`).
+### Minimum length
+Short entries cause the most false positives. You can skip them:
+```js
+const MIN_LENGTH = 4;
+const wordSet = new Set(words.filter(w => w.length >= MIN_LENGTH));
+```
+
+### Allowlist
+Let through words your app needs, even if they're in the list:
+```js
+const allow = new Set(['scunthorpe', 'cockpit', 'dick']); // e.g. "Dick" as a name
+const wordSet = new Set(words.filter(w => !allow.has(w)));
+```
+
+### Catching disguised words
+People get around filters with symbols and spaces. Normalise the text and check it as well as the original:
+```js
+const LEET = { '@': 'a', '4': 'a', '3': 'e', '1': 'i', '!': 'i', '0': 'o', '5': 's', '$': 's', '7': 't', '+': 't' };
+
+function normalise(input) {
+  return input
+    .toLowerCase()
+    .normalize('NFD').replace(/\p{M}/gu, '')   // fück -> fuck
+    .replace(/[@4310!5$7+]/g, c => LEET[c])    // @ss -> ass
+    .replace(/(.)\1{2,}/g, '$1$1')             // fuuuuck -> fuuck
+    .replace(/\b(\w) (?=\w\b)/g, '$1');        // f u c k -> fuck
+}
+
+const blocked = hasProfanity(input) || hasProfanity(normalise(input));
+```
+
+Normalising catches more, but it also blocks more by mistake, for example "l33t" becomes "leet". Test it with your own users' text.
+
+The lists already include common leetspeak spellings (`5h1t`, `@ss`), so the basic check catches many of them without normalising.
 
 ## Sources
 Merged from several public lists, then normalised (lowercased, trimmed) and de-duplicated.
