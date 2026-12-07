@@ -1,5 +1,7 @@
 # profanity-list
 
+> **⚠️ Warning: 18+ only.** This repository contains offensive, explicit and hateful language, including slurs and sexual terms. It isn't suitable for minors or for anyone who may be upset by such content. The words are listed only so apps can block them.
+
 Free profanity lists for apps that need to filter or block words users type.
 
 ## Why
