@@ -25,7 +25,7 @@ const hit =
   phrases.some(p => text.includes(p));
 ```
 
-Match whole words, not substrings. Some short entries (`we`, `uk`, `st`, `ho`) are everyday words and will cause false positives if you match them inside other words. Remove any terms that don't suit your app.
+Match whole words, not substrings. Short entries like `ass` or `cum` will cause false positives if you match them inside other words ("class", "document"). Remove any terms that don't suit your app.
 
 Includes leetspeak variants (`5h1t`, `@ss`).
 
