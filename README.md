@@ -6,7 +6,7 @@ Free profanity lists for apps that need to filter or block words users type.
 We use these lists in our own apps to stop unwanted words being used or seen: in usernames, chat, comments and anything else people can type. We're sharing them so other developers can do the same.
 
 ## Files
-- `words.json` — single-word terms (4,349).
+- `words.json` — single-word terms (4,134).
 - `phrases.json` — multi-word terms (685).
 
 Each file is a sorted JSON array of lowercase strings, with no duplicates. A term is in only one file.
@@ -25,7 +25,7 @@ const hit =
 
 Match whole words, not substrings. Some short entries (`we`, `uk`, `st`, `ho`) are everyday words and will cause false positives if you match them inside other words. Remove any terms that don't suit your app.
 
-Includes leetspeak variants (`5h1t`, `@ss`) and some Chinese terms.
+Includes leetspeak variants (`5h1t`, `@ss`).
 
 ## Sources
 Merged from several public lists, then normalised (lowercased, trimmed) and de-duplicated.
