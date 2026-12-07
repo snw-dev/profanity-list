@@ -50,6 +50,24 @@ const allow = new Set(['scunthorpe', 'cockpit', 'dick']); // e.g. "Dick" as a na
 const wordSet = new Set(words.filter(w => !allow.has(w)));
 ```
 
+### Identity words
+Some entries are usually neutral words for who someone is. Blocking them can stop people talking about themselves. Decide whether your app should block them or let them through:
+```js
+const IDENTITY = [
+  'gays', 'gayz', 'lesbian', 'bisexual', 'homosexual', 'queer', 'enby',
+  'muslim', 'arabs', 'african', 'asian', 'black', 'blacks', 'whites',
+  'mexican', 'japanese', 'slav', 'blind',
+];
+
+// Let them through (recommended for chat and comments)
+const wordSet = new Set(words.filter(w => !IDENTITY.includes(w)));
+
+// Or keep blocking them (e.g. for usernames)
+const strictSet = new Set(words);
+```
+
+Slurs such as `tranny`, `negro` and `retard` aren't in this list, so they stay blocked.
+
 ### Catching disguised words
 People get around filters with symbols and spaces. Normalise the text and check it as well as the original:
 ```js
