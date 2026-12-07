@@ -32,5 +32,8 @@ Includes leetspeak variants (`5h1t`, `@ss`).
 ## Sources
 Merged from several public lists, then normalised (lowercased, trimmed) and de-duplicated.
 
+## License
+MIT. See `LICENSE`.
+
 ## Contributing
 Open a PR. Keep the files sorted, lowercase and free of duplicates. Single words go in `words.json`, and anything with a space goes in `phrases.json`.
