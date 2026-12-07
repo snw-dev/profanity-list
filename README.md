@@ -6,8 +6,8 @@ Free profanity lists for apps that need to filter or block words users type.
 We use these lists in our own apps to stop unwanted words being used or seen: in usernames, chat, comments and anything else people can type. We're sharing them so other developers can do the same.
 
 ## Files
-- `words.json` — single-word terms (4,132).
-- `phrases.json` — multi-word terms (685).
+- `words.json` — single-word terms (4,130).
+- `phrases.json` — multi-word terms (668).
 
 Each file is a sorted JSON array of lowercase strings, with no duplicates. A term is in only one file.
 
