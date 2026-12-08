@@ -10,6 +10,8 @@ We use these lists in our own apps to stop unwanted words being used or seen: in
 ## Files
 - `words.json` — single-word terms (4,032).
 - `phrases.json` — multi-word terms (668).
+- `strong.json` — strong words that are safe to match inside other words (15).
+- `allow.json` — real words that contain a strong word, to let through (e.g. Scunthorpe, snigger).
 
 Each file is a sorted JSON array of lowercase strings, with no duplicates. A term is in only one file.
 
@@ -66,6 +68,23 @@ const strictSet = new Set(words);
 ```
 
 Slurs such as `tranny`, `negro` and `retard` aren't in this list, so they stay blocked.
+
+### Words run together
+Whole-word matching misses words joined to others, like "acunt" or "ufuckwit". `strong.json` is a short list of strong words that almost never appear inside innocent words, so it's safe to match them anywhere. `allow.json` lists the few real words that contain them.
+```js
+import strong from './strong.json' with { type: 'json' };
+import allow from './allow.json' with { type: 'json' };
+
+function hasStrong(input) {
+  return input.toLowerCase().split(/[^\p{L}\p{N}@$!+]+/u).some(t =>
+    !allow.some(a => t.includes(a)) && strong.some(s => t.includes(s)));
+}
+
+hasStrong('i am acunt');      // true
+hasStrong('Scunthorpe');      // false
+```
+
+Don't do this with the main list: short words like `ass`, `cum` and `tit` would block class, document and title. Each word in `strong.json` was checked against a 370,000-word English dictionary.
 
 ### Catching disguised words
 People get around filters with symbols and spaces. Normalise the text and check it as well as the original:
