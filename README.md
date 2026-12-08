@@ -4,6 +4,8 @@
 
 Free profanity lists for apps that need to filter or block words users type.
 
+**Live demo:** https://snw.com.au/demos/profanity-filter (18+)
+
 ## Why
 We use these lists in our own apps to stop unwanted words being used or seen: in usernames, chat, comments and anything else people can type. We're sharing them so other developers can do the same.
 
@@ -111,7 +113,7 @@ The lists already include common leetspeak spellings (`5h1t`, `@ss`), so the bas
 Merged from several public lists, then normalised (lowercased, trimmed) and de-duplicated.
 
 ## License
-MIT. See `LICENSE`.
+MIT. See `LICENSE`. Made by [SNW Labs](https://snw.com.au). Co-author: [bellidux-dev](https://github.com/bellidux-dev).
 
 ## Contributing
 Open a PR. Keep the files sorted, lowercase and free of duplicates. Single words go in `words.json`, and anything with a space goes in `phrases.json`.
